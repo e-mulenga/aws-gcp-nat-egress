@@ -1,0 +1,26 @@
+# Copy to environments/dev/terraform.tfvars (git-ignored).
+environment = "dev"
+
+# Landing Zone state objects for this environment
+landing_zone_state_key        = "landing-zone/dev/terraform.tfstate"
+gcp_landing_zone_state_prefix = "gcp-enterprise-landing-zone/dev"
+
+# Count switches: 1 = deployed, 0 = removed. Deploy only while resources need the internet (docs/WHEN-TO-DEPLOY.md).
+deploy_aws_nat = true
+deploy_gcp_nat = true
+
+# One NAT per cloud: primary Region, or "dr" to place it in the DR Region instead (never both)
+aws_nat_placement = "primary"
+gcp_nat_placement = "primary"
+
+# IPv6: AWS egress-only internet gateway (skipped if the VPC has no IPv6 CIDR); GCP reports the subnet's IPv6 mode
+enable_aws_ipv6_egress = false
+enable_aws_nat64_route = false
+enable_gcp_ipv6_check  = false
+
+# AUTO_ONLY: Google manages the NAT addresses. MANUAL_ONLY: one reserved, stable address
+gcp_nat_ip_allocation = "AUTO_ONLY"
+gcp_nat_log_filter    = "ERRORS_ONLY"
+
+# Optional: impersonate the GCP Landing Zone Terraform service account for local runs
+# gcp_impersonate_service_account = "<terraform-service-account-email>"

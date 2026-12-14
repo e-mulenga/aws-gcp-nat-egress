@@ -1,0 +1,6 @@
+# Copy to environments/<env>/backend.hcl (git-ignored). State lives in the AWS Landing Zone state bucket.
+bucket       = "<aws-landing-zone-state-bucket>"
+region       = "<aws-landing-zone-state-bucket-region>"
+key          = "aws-gcp-nat-egress/test/terraform.tfstate"
+encrypt      = true
+use_lockfile = true

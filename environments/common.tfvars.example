@@ -1,0 +1,13 @@
+# Copy to environments/common.tfvars (git-ignored). Shared by dev, test and prod.
+landing_zone_state_bucket = "<aws-landing-zone-state-bucket>"
+landing_zone_state_region = "<aws-landing-zone-state-bucket-region>"
+
+gcp_landing_zone_state_bucket = "<gcp-landing-zone-state-bucket>"
+
+primary_region     = "af-south-1"
+dr_region          = "eu-west-1"
+gcp_primary_region = "africa-south1"
+gcp_dr_region      = "europe-west1"
+
+owner       = "<owner>"
+cost_center = "<cost-center>"
